@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>cby的個人小網站</title>
+
+    <style>
+
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            background-color: #f8f9fc;
+            margin: 0;
+            padding: 40px;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #7b2cbf;
+            margin-bottom: 30px;
+        }
+
+        form {
+            max-width: 900px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        input[type="number"] {
+            width: 200px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        input[type="checkbox"] {
+            transform: scale(1.2);
+            margin-right: 8px;
+        }
+
+        button {
+            background-color: #c77dff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #9d4edd;
+        }
+
+        hr {
+            margin: 30px auto;
+            max-width: 900px;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+
+        table {
+            width: 900px;
+            margin: auto;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background-color: #c77dff;
+            color: white;
+            padding: 14px;
+            font-size: 16px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:nth-child(even) {
+            background-color: #faf5ff;
+        }
+
+        tr:hover {
+            background-color: #f3e8ff;
+        }
+
+</style>
+
+</head>
+
+<body>
+
+    <h1>商品比價系統</h1>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="keyword"
+            placeholder="請輸入商品名稱吧，主公。">
+
+        <br><br>
+
+        <input
+        type="checkbox"
+        name="sort_price">
+
+        依價格排序(由低到高)
+
+        <br><br>
+
+        預算上限：
+
+        <input
+        type="number"
+        name="budget"
+        placeholder="例如:30000">
+
+        <br><br>
+
+        <button type="submit">
+            搜尋
+        </button>
+
+    </form>
+
+    <hr>
+
+{% if products %}
+
+    <table>
+
+        <tr>
+            <th>編號</th>
+            <th>平台</th>
+            <th>商品名稱</th>
+            <th>價格</th>
+        </tr>
+
+        {% for p in products %}
+
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ p.platform }}</td>
+            <td>
+                <a href="{{ p.link }}" target="_blank">
+                    {{ p.name }}
+                </a>
+            </td>
+            <td>{{ p.price }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+{% endif %}
+
+</body>
+
+</html>
